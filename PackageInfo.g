@@ -11,9 +11,9 @@ PackageName := "smallantimagmas",
 
 Subtitle := "A library of antiassociative magmas of small order",
 
-Version := "0.6.0",
+Version := "0.7.0",
 
-Date := "05/07/2026",
+Date := "07/12/2026",
 
 License := "GPL-3.0-or-later",
 PackageWWWHome :=
