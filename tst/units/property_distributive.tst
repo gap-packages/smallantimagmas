@@ -1,15 +1,15 @@
 gap> START_TEST("property_distributive.tst");
 
-## IsLeftDistributive(M) over orders 2 and 3
-gap> Collected(List(AllSmallAntimagmas([2 .. 3]), M -> IsLeftDistributive(M)));
+## IsLDistributive(M) over orders 2 and 3
+gap> Collected(List(AllSmallAntimagmas([2 .. 3]), M -> IsLDistributive(M)));
 [ [ true, 2 ], [ false, 4 ] ]
 
-## IsRightDistributive(M) over orders 2 and 3
-gap> Collected(List(AllSmallAntimagmas([2 .. 3]), M -> IsRightDistributive(M)));
+## IsRDistributive(M) over orders 2 and 3
+gap> Collected(List(AllSmallAntimagmas([2 .. 3]), M -> IsRDistributive(M)));
 [ [ true, 1 ], [ false, 5 ] ]
 
-## IsLeftDistributive(M) = IsRightDistributive(TransposedMagma(M))
-gap> ForAll(AllSmallAntimagmas([2 .. 3]), M -> IsLeftDistributive(M) = IsRightDistributive(TransposedMagma(M)));
+## IsLDistributive(M) = IsRDistributive(TransposedMagma(M))
+gap> ForAll(AllSmallAntimagmas([2 .. 3]), M -> IsLDistributive(M) = IsRDistributive(TransposedMagma(M)));
 true
 
 ## Size(N) for N in AllSubmagmas(M), orders 2 and 3

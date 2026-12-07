@@ -502,26 +502,30 @@ DeclareProperty("IsRightCyclic", IsMagma);
 #! identifies whether magma <A>M</A> is left distributive.
 #! A magma <A>M</A> is left distributive if
 #! <M>x * (y * z) = (x * y) * (x * z)</M> holds for all <M>x, y, z \in M</M>.
+#! This is left self-distributivity, as in the LOOPS package;
+#! for collections of ring elements GAP uses the same name for distributivity of multiplication over addition.
 #!
 #! @BeginExampleSession
-#! gap> List(AllSmallAntimagmas(3), M -> IsLeftDistributive(M));
+#! gap> List(AllSmallAntimagmas(3), M -> IsLDistributive(M));
 #! [ true, false, false, false, false ]
 #! @EndExampleSession
 #!
-DeclareProperty("IsLeftDistributive", IsMagma);
+DeclareProperty("IsLDistributive", IsMagma);
 
 #! @Arguments M
 #! @Description
 #! identifies whether magma <A>M</A> is right distributive.
 #! A magma <A>M</A> is right distributive if
 #! <M>(x * y) * z = (x * z) * (y * z)</M> holds for all <M>x, y, z \in M</M>.
+#! This is right self-distributivity, as in the LOOPS package;
+#! for collections of ring elements GAP uses the same name for distributivity of multiplication over addition.
 #!
 #! @BeginExampleSession
-#! gap> List(AllSmallAntimagmas(3), M -> IsRightDistributive(M));
+#! gap> List(AllSmallAntimagmas(3), M -> IsRDistributive(M));
 #! [ false, false, false, false, true ]
 #! @EndExampleSession
 #!
-DeclareProperty("IsRightDistributive", IsMagma);
+DeclareProperty("IsRDistributive", IsMagma);
 
 #! @Arguments M
 #! @Description

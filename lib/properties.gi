@@ -108,8 +108,8 @@ InstallGlobalFunction(MagmaIsomorphismInvariantsMatch,
             IsLeftCancellative,
             IsRightCancellative,
             CancellativityDegree,
-            IsLeftDistributive,
-            IsRightDistributive,
+            IsLDistributive,
+            IsRDistributive,
             IsLeftFPFInducted,
             IsRightFPFInducted,
             NrConstantLeftTranslations,
@@ -272,14 +272,20 @@ InstallMethod(IsRightCancellative, "for a magma", [IsMagma],
         return IsLeftCancellative(TransposedMagma(M));
 end);
 
-InstallMethod(IsLeftDistributive, "for a magma", [IsMagma],
+InstallMethod(IsLDistributive, "for a magma", [IsMagma],
     function(M)
+        if IsRingElementCollection(M) then
+            TryNextMethod();
+        fi;
         return ForAll(EnumeratorOfTuples(M, 3), m -> m[1] * (m[2] * m[3]) = (m[1] * m[2]) * (m[1] * m[3]));
 end);
 
-InstallMethod(IsRightDistributive, "for a magma", [IsMagma],
+InstallMethod(IsRDistributive, "for a magma", [IsMagma],
     function(M)
-        return IsLeftDistributive(TransposedMagma(M));
+        if IsRingElementCollection(M) then
+            TryNextMethod();
+        fi;
+        return IsLDistributive(TransposedMagma(M));
 end);
 
 InstallMethod(IsCancellative, "for a magma", [IsMagma],
