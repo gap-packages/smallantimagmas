@@ -47,6 +47,14 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
+      # GAP 4.12 and the packages it ships (e.g. digraphs) do not compile in C23,
+      # the default since GCC 15; export the flags so that every later build sees them
+      - name: Use C17 for minimal GAP
+        if: ${{ matrix.gap-version == 'minimal' }}
+        shell: bash
+        run: |
+          echo "CFLAGS=-g -O2 -std=gnu17" >> "$GITHUB_ENV"
+
       - name: Setup gap-system
         uses: gap-actions/setup-gap@f12222f1b86ce1f8a246c4000abfd6e69893411c # v3
         with:
