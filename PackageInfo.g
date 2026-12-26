@@ -106,7 +106,7 @@ PackageDoc := rec(
 ),
 
 Dependencies := rec(
-  GAP := "4.12",
+  GAP := "4.13",
 
   NeededOtherPackages := [["Digraphs", "1.8.3"]],
 
