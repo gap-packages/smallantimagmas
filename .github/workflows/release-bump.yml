@@ -24,7 +24,7 @@ jobs:
         with:
           ref: ${{ github.ref_name }}
 
-      - uses: gap-actions/setup-gap@104f33aab4e2e33cf119de621f28535160633cf9 # v3
+      - uses: gap-actions/setup-gap@eddc3f4856a7ffbd5c41e7882ffffba7b806f81b # v3
         with:
           gap-version: ${{ env.gap-branch }}
 
@@ -57,7 +57,7 @@ jobs:
           tar -czf ${{ env.archive-file }} --exclude=${{ env.archive-file }} --transform 's,^\.,${{ env.revision }},' .
 
       - name: github -- upload artifacts
-        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
+        uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5 # v3.1.1
         with:
           files: |
             ${{ env.archive-file }}
@@ -70,7 +70,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: gap-actions/setup-gap@104f33aab4e2e33cf119de621f28535160633cf9 # v3
+      - uses: gap-actions/setup-gap@eddc3f4856a7ffbd5c41e7882ffffba7b806f81b # v3
         with:
           gap-version: ${{ env.gap-branch }}
 
