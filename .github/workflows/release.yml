@@ -26,7 +26,7 @@ jobs:
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: gap-actions/setup-gap@104f33aab4e2e33cf119de621f28535160633cf9 # v3
+      - uses: gap-actions/setup-gap@eddc3f4856a7ffbd5c41e7882ffffba7b806f81b # v3
         with:
           gap-version: 'devel'
       - uses: gap-actions/build-pkg-docs@471fa87e5384f180ff5ceac4e798102e1e7f8991 # v2
